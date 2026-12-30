@@ -509,7 +509,7 @@
   </section>
 
   <div class="footer">
-    <div id="footerText">韓國全國：首爾｜釜山｜濟州｜江原｜慶州｜全州<br>部分連結為聯盟連結（Creatrip AFF-s8bd6uo）· 透過連結預訂價格不變</div>
+    <div id="footerText">韓國全國：首爾｜釜山｜濟州｜江原｜慶州｜全州<br>部分連結為聯盟連結（Creatrip AFF-s8bd6uo · Klook AID 151271）· 透過連結預訂價格不變</div>
     <div class="footer-links">
       <a href="https://www.instagram.com/kr.uncle.guide/" target="_blank" rel="noopener">Instagram @kr.uncle.guide</a>
       <a href="https://www.threads.com/@kr.uncle.guide" target="_blank" rel="noopener">Threads @kr.uncle.guide</a>
@@ -559,6 +559,16 @@ const LABELS = {
   local: { cls: 'b-local', zh: '在地觀察', ko: '현지 생활권 관찰' },
   visit: { cls: 'b-visit', zh: '親訪驗證', ko: '직접 방문 확인' },
   warn: { cls: 'b-warn', zh: '避坑重點', ko: '바가지 주의' }
+};
+
+// Klook 공식 제휴 링크 (affiliate.klook.com 대시보드 → 링크 변환기에서 발급, AID 151271)
+const KLOOK_LINKS = {
+  arex: 'https://affiliate.klook.com/redirect?aid=151271&aff_adid=1723330&k_site=https%3A%2F%2Fwww.klook.com%2Fzh-TW%2Factivity%2F1163-airport-to-seoul-city-center-arex-train-incheon%2F',
+  ktx: 'https://affiliate.klook.com/redirect?aid=151271&aff_adid=1723332&k_site=https%3A%2F%2Fwww.klook.com%2Fzh-TW%2Factivity%2F2847-korea-rail-pass-seoul%2F',
+  esim: 'https://affiliate.klook.com/redirect?aid=151271&aff_adid=1723334&k_site=https%3A%2F%2Fwww.klook.com%2Fzh-TW%2Factivity%2F109354-south-korea-esim-high-speed-internet-qr-code-voucher%2F',
+  skycapsule: 'https://affiliate.klook.com/redirect?aid=151271&aff_adid=1723338&k_site=https%3A%2F%2Fwww.klook.com%2Fzh-TW%2Factivity%2F133293-haeundae-blueline-park-ticket-in-busan%2F',
+  jeju_pass: 'https://affiliate.klook.com/redirect?aid=151271&aff_adid=1723340&k_site=https%3A%2F%2Fwww.klook.com%2Fzh-TW%2Fdestination%2Fc20544-jeju%2F1001-tours%2F',
+  gangwon: 'https://affiliate.klook.com/redirect?aid=151271&aff_adid=1723342&k_site=https%3A%2F%2Fwww.klook.com%2Fzh-TW%2Fdestination%2Fc156-gangwon-do%2F'
 };
 
 const ITEMS = [
@@ -731,14 +741,14 @@ function renderHeader() {
     heroDisclosure.textContent = '※ 部分含官方聯盟連結（透過連結預訂價格相同）';
     langToggle.textContent = '한국어';
     updatedText.textContent = '更新 · 2026-12-30';
-    footerText.innerHTML = '韓國全國：首爾｜釜山｜濟州｜江原｜慶州｜全州<br>部分連結為聯盟連結（Creatrip AFF-s8bd6uo）· 透過連結預訂價格不變';
+    footerText.innerHTML = '韓國全國：首爾｜釜山｜濟州｜江原｜慶州｜全州<br>部分連結為聯盟連結（Creatrip AFF-s8bd6uo · Klook AID 151271）· 透過連結預訂價格不變';
   } else {
     heroTitle.textContent = '한국 아저씨 가이드';
     heroBio.textContent = '한국에 사는 60대 아저씨가 책임지고 전국 교통·티켓·맛집·체험 정가를 확인해 드려요.';
     heroDisclosure.textContent = '※ 일부 공식 제휴 링크 포함 (결제 가격은 동일)';
     langToggle.textContent = '繁體';
     updatedText.textContent = '업데이트 · 2026-12-30';
-    footerText.innerHTML = '전국 범위: 서울｜부산｜제주｜강원｜경주｜전주<br>일부 링크는 제휴 링크입니다 (Creatrip AFF-s8bd6uo) · 링크로 예약해도 가격은 동일';
+    footerText.innerHTML = '전국 범위: 서울｜부산｜제주｜강원｜경주｜전주<br>일부 링크는 제휴 링크입니다 (Creatrip AFF-s8bd6uo · Klook AID 151271) · 링크로 예약해도 가격은 동일';
   }
   legend.innerHTML = ['official', 'local', 'visit'].map(k => {
     const l = LABELS[k];
@@ -838,6 +848,7 @@ function openSheet(id) {
   closeBtn.style.gridColumn = '';
   const act = document.getElementById('sAction');
   const isCreatrip = it.platform.includes('Creatrip');
+  const isKlook = it.platform.includes('Klook');
   const affUrl = 'https://creatrip.com/en?utm_source=AFF-s8bd6uo&aff_id=AFF-s8bd6uo';
   act.classList.remove('btn-disabled');
   act.removeAttribute('aria-disabled');
@@ -859,8 +870,13 @@ function openSheet(id) {
     act.setAttribute('href', affUrl);
     act.setAttribute('target', '_blank');
     act.setAttribute('rel', 'noopener');
+  } else if (isKlook && KLOOK_LINKS[it.id]) {
+    act.textContent = lang === 'zh' ? '前往 Klook（#ad 聯盟連結）' : '클룩에서 보기 (#ad 제휴 링크)';
+    act.setAttribute('href', KLOOK_LINKS[it.id]);
+    act.setAttribute('target', '_blank');
+    act.setAttribute('rel', 'noopener');
   } else {
-    act.textContent = lang === 'zh' ? '即將上線' : '即將上線 · 곧 오픈';
+    act.textContent = lang === 'zh' ? 'Trip.com 審核中 · 即將上線' : 'Trip.com 심사 중 · 곧 오픈';
     act.setAttribute('href', '#');
     act.setAttribute('aria-disabled', 'true');
     act.classList.add('btn-disabled');
