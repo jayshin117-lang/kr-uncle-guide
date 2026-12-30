@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>韓國大叔指南 · @kr.uncle.guide</title>
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F1F3F5;
+    --text: #111214;
+    --quiet: #5C626B;
+    --faint: #8B929C;
+    --key: #111214;
+    --on-key: #FFFFFF;
+    --green: #0F7B4F;
+    --green-bg: #E7F5EE;
+    --blue: #1D5FBF;
+    --blue-bg: #EBF2FC;
+    --amber: #9A5B00;
+    --amber-bg: #FDF3E2;
+    --red: #B42318;
+    --red-bg: #FDECEB;
+    --radius-card: 20px;
+    --radius-item: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgba(255, 255, 255, 0.08);
+      --text: #F4F5F7;
+      --quiet: #B6BAC4;
+      --faint: #7E8490;
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --green: #58D69B;
+      --green-bg: rgba(88, 214, 155, 0.14);
+      --blue: #7CB3FF;
+      --blue-bg: rgba(124, 179, 255, 0.14);
+      --amber: #F5B84B;
+      --amber-bg: rgba(245, 184, 75, 0.14);
+      --red: #FF8A80;
+      --red-bg: rgba(255, 138, 128, 0.14);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+  }
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 10px 14px calc(28px + env(safe-area-inset-bottom));
+  }
+  .hero {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+  }
+  .hero-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 4px;
+  }
+  .handle {
+    font-size: 11.5px;
+    color: var(--quiet);
+    margin: 0 0 2px;
+    font-weight: 500;
+  }
+  h1 {
+    font-size: 19px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .bio {
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: var(--quiet);
+    margin: 0 0 7px;
+  }
+  .meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .disclosure {
+    font-size: 11px;
+    line-height: 1.3;
+    color: var(--faint);
+    margin: 6px 0 0;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 999px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .b-official { color: var(--blue); background: var(--blue-bg); }
+  .b-local { color: var(--amber); background: var(--amber-bg); }
+  .b-visit { color: var(--green); background: var(--green-bg); }
+  .b-warn { color: var(--red); background: var(--red-bg); }
+
+  .mode-btn {
+    appearance: none;
+    border: 0;
+    background: var(--fill);
+    color: var(--text);
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 7px 11px;
+    border-radius: 999px;
+    min-height: 36px;
+    white-space: nowrap;
+    flex: 0 0 auto;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .mode-btn:active { transform: scale(0.96); }
+
+  .scroll-strip {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 2px 2px 6px;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+  .scroll-strip::-webkit-scrollbar { display: none; }
+
+  .chip {
+    appearance: none;
+    border: 0;
+    background: var(--card);
+    color: var(--text);
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 0 13px;
+    min-height: 40px;
+    border-radius: 999px;
+    white-space: nowrap;
+    cursor: pointer;
+    flex: 0 0 auto;
+    transition: transform 120ms ease-out, background 120ms ease-out, color 120ms ease-out;
+  }
+  .chip.active {
+    background: var(--key);
+    color: var(--on-key);
+  }
+  .chip:active { transform: scale(0.96); }
+
+  .regions {
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+    padding: 0 2px 8px;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+  .regions::-webkit-scrollbar { display: none; }
+  .rchip {
+    appearance: none;
+    border: 0;
+    background: var(--fill);
+    color: var(--quiet);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 0 11px;
+    min-height: 32px;
+    border-radius: 999px;
+    white-space: nowrap;
+    cursor: pointer;
+    flex: 0 0 auto;
+  }
+  .rchip.active {
+    background: var(--text);
+    color: var(--ground);
+  }
+
+  .section-meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 0 4px 6px;
+    font-size: 12px;
+    color: var(--quiet);
+  }
+  .list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  @media (min-width: 620px) {
+    .list { grid-template-columns: 1fr 1fr; }
+  }
+  .item {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 13px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+    border: 0;
+    text-align: left;
+    color: inherit;
+    width: 100%;
+    transition: transform 120ms ease-out;
+  }
+  .item:active { transform: scale(0.98); }
+  .item-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .item-region {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--quiet);
+  }
+  .item-title {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .item-desc {
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--quiet);
+    margin: 0;
+  }
+  .item-bottom {
+    margin-top: auto;
+    padding-top: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .price {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .platform {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--quiet);
+    background: var(--fill);
+    padding: 5px 10px;
+    border-radius: 999px;
+  }
+  .empty {
+    background: var(--card);
+    border-radius: var(--radius-card);
+    padding: 28px 18px;
+    text-align: center;
+    color: var(--quiet);
+    font-size: 14px;
+    grid-column: 1 / -1;
+  }
+  .sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.48);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 50;
+  }
+  .sheet-backdrop.open { display: flex; }
+  .sheet {
+    width: 100%;
+    max-width: 560px;
+    background: var(--card);
+    border-radius: 24px 24px 0 0;
+    padding: 20px 20px calc(24px + env(safe-area-inset-bottom));
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+  }
+  .sheet h2 {
+    font-size: 19px;
+    line-height: 1.3;
+    margin: 8px 0 10px;
+    text-wrap: balance;
+  }
+  .sheet p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--quiet);
+    margin: 0 0 12px;
+  }
+  .sheet-box {
+    background: var(--fill);
+    border-radius: var(--radius-item);
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .sheet-box strong { color: var(--text); }
+  .sheet-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .btn {
+    appearance: none;
+    border: 0;
+    min-height: 48px;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: transform 120ms ease-out;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-sub { background: var(--fill); color: var(--text); }
+  .btn-key { background: var(--key); color: var(--on-key); }
+  .footer {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--faint);
+  }
+  .footer a {
+    color: var(--quiet);
+    text-decoration: underline;
+    font-weight: 600;
+  }
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin-top: 10px;
+  }
+  .btn-disabled {
+    background: var(--fill) !important;
+    color: var(--faint) !important;
+    cursor: default;
+    pointer-events: none;
+  }
+  .mailbox {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .mailbox.open { display: flex; }
+  .mb-card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 16px;
+  }
+  .mb-card h2 {
+    font-size: 17px;
+    margin: 0 0 6px;
+  }
+  .mb-card p {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--quiet);
+    margin: 0 0 10px;
+  }
+  .mb-hotline {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .hl-row {
+    background: var(--fill);
+    border-radius: 12px;
+    padding: 11px 12px;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .hl-row strong { color: var(--text); }
+  .form-group { margin-bottom: 10px; }
+  .form-label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 5px;
+  }
+  .form-ctrl {
+    appearance: none;
+    width: 100%;
+    border: 0;
+    background: var(--fill);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 11px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    min-height: 44px;
+  }
+  .form-ctrl:focus {
+    outline: 2px solid var(--key);
+    outline-offset: 0;
+  }
+  textarea.form-ctrl {
+    min-height: 92px;
+    resize: vertical;
+  }
+  .privacy-note {
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--amber);
+    background: var(--amber-bg);
+    border-radius: 10px;
+    padding: 8px 11px;
+    margin-bottom: 12px;
+  }
+  .mb-done {
+    display: none;
+    background: var(--green-bg);
+    color: var(--green);
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    font-weight: 600;
+    margin-top: 10px;
+  }
+  .mb-done.show { display: block; }
+  .mb-list-item {
+    background: var(--fill);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div class="hero-top">
+      <div>
+        <p class="handle">@kr.uncle.guide</p>
+        <h1 id="heroTitle">韓國大叔指南 | 不被坑的韓國自由行</h1>
+      </div>
+      <button type="button" class="mode-btn" id="langToggle">한국어</button>
+    </div>
+    <p class="bio" id="heroBio">住韓國60代大叔負責任幫你查證全國交通、門票、美食與體驗透明價，拒絕觀光客冤枉價。</p>
+    <div class="meta-row">
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="disclosure" id="heroDisclosure">※ 部分含官方聯盟連結（價格完全相同）</div>
+  </section>
+
+  <div class="scroll-strip" id="catStrip" role="tablist"></div>
+  <div class="regions" id="regionStrip"></div>
+
+  <div class="section-meta">
+    <span id="countText"></span>
+    <span id="updatedText"></span>
+  </div>
+
+  <div class="list" id="itemList"></div>
+
+  <section class="mailbox" id="mailboxView" aria-label="大叔信箱">
+    <div class="mb-card">
+      <h2 id="mbTitle">💌 大叔信箱 · 委屈悄悄說</h2>
+      <p id="mbIntro">在韓國遇到計程車亂喊價、餐廳多算錢或不友善對待嗎？你不是一個人。若願意把經過與證據整理給我，大叔會協助轉交韓國官方管道申訴、追蹤處理結果並回覆你。</p>
+      <div class="privacy-note" id="mbWisdom" style="color:var(--text); background:var(--fill);"></div>
+      <div class="mb-hotline" id="mbHotlines"></div>
+    </div>
+
+    <div class="mb-card">
+      <h2 id="mbFormTitle">秘密留言（僅大叔本人可見）</h2>
+      <div class="privacy-note" id="mbPrivacy">安全提醒：請勿填寫護照號碼、信用卡號或完整證件。只要填「日期・地點・車牌/店名・經過摘要・回覆方式」即可。</div>
+      <a class="btn btn-key" id="mbGformBtn" href="https://docs.google.com/forms/d/e/1FAIpQLScv-jnRBzd6eJ2qsfWEdS9f0Xvf11pIHurZDBeZZ5FFLMamdQ/viewform" target="_blank" rel="noopener" style="width:100%; text-decoration:none; margin-bottom:10px;">💌 前往秘密留言表單（僅大叔本人可見）</a>
+      <p id="mbFormSub" style="margin:0; font-size:12.5px;"></p>
+    </div>
+  </section>
+
+  <div class="footer">
+    <div id="footerText">韓國全國：首爾｜釜山｜濟州｜江原｜慶州｜全州<br>部分連結為聯盟連結（Creatrip AFF-s8bd6uo）· 透過連結預訂價格不變</div>
+    <div class="footer-links">
+      <a href="https://www.instagram.com/kr.uncle.guide/" target="_blank" rel="noopener">Instagram @kr.uncle.guide</a>
+      <a href="https://www.threads.com/@kr.uncle.guide" target="_blank" rel="noopener">Threads @kr.uncle.guide</a>
+    </div>
+  </div>
+</div>
+
+<div class="sheet-backdrop" id="backdrop" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="item-top">
+      <span class="badge" id="sBadge"></span>
+      <span class="item-region" id="sRegion"></span>
+    </div>
+    <h2 id="sTitle"></h2>
+    <p id="sDesc"></p>
+    <div class="sheet-box" id="sMeta"></div>
+    <div class="sheet-actions">
+      <button type="button" class="btn btn-sub" id="sClose">關閉</button>
+      <a class="btn btn-key" id="sAction" href="#">查看詳情</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const CATEGORIES = [
+  { id: 'all', zh: '全部', ko: '전체' },
+  { id: 'transit', zh: '機場交通', ko: '공항·교통' },
+  { id: 'esim', zh: 'eSIM網路', ko: 'eSIM·통신' },
+  { id: 'ticket', zh: '景點門票', ko: '명소·티켓' },
+  { id: 'stay', zh: '住宿推薦', ko: '숙소·호텔' },
+  { id: 'beauty', zh: '美業美食', ko: '뷰티·맛집' },
+  { id: 'tip', zh: '避坑指南', ko: '바가지 방지' },
+  { id: 'mailbox', zh: '💌 大叔信箱', ko: '💌 비밀 상담소' }
+];
+
+const REGIONS = [
+  { id: 'all', zh: '全國', ko: '전국' },
+  { id: 'seoul', zh: '首爾', ko: '서울' },
+  { id: 'busan', zh: '釜山', ko: '부산' },
+  { id: 'jeju', zh: '濟州', ko: '제주' },
+  { id: 'gangwon', zh: '江原', ko: '강원' },
+  { id: 'historic', zh: '慶州·全州', ko: '경주·전주' }
+];
+
+const LABELS = {
+  official: { cls: 'b-official', zh: '官方查證', ko: '공식 정가 확인' },
+  local: { cls: 'b-local', zh: '在地觀察', ko: '현지 생활권 관찰' },
+  visit: { cls: 'b-visit', zh: '親訪驗證', ko: '직접 방문 확인' },
+  warn: { cls: 'b-warn', zh: '避坑重點', ko: '바가지 주의' }
+};
+
+const ITEMS = [
+  {
+    id: 'arex', cat: 'transit', region: 'seoul', label: 'official', platform: 'Klook',
+    zhTitle: '仁川機場 AREX 直達列車', koTitle: '인천공항 공항철도 AREX 직통열차',
+    zhDesc: '避開尖峰塞車，直達首爾站約43分鐘。線上先比對官方原價與票券折扣。',
+    koDesc: '출퇴근길 막힘 없이 서울역까지 직통 약 43분. 공식 정가와 플랫폼 할인가 비교용.',
+    zhPrice: '出發前查證票價', koPrice: '발행 전 공식가 기입',
+    zhTip: '大叔提醒：線上先買票可省去排隊時間，實際票價以官方網頁公告為準。',
+    koTip: '온라인 사전 구매로 대기 시간을 줄일 수 있어요. 실제 요금은 공식 홈페이지 기준으로 확인해 주세요.'
+  },
+  {
+    id: 'pickup', cat: 'transit', region: 'seoul', label: 'official', platform: 'Trip.com',
+    zhTitle: '仁川機場定價接送機（家族·行李多）', koTitle: '인천공항 정가 픽업 (가족·큰 짐)',
+    zhDesc: '帶著長輩或大行李時，優先選事前一口價平台，避免現場攔車議價糾紛。',
+    koDesc: '부모님·짐 많을 때 사전 정가 예약으로 현장 바가지·흥정 분쟁 예방.',
+    zhPrice: '事前一口價', koPrice: '사전 정액제',
+    zhTip: '大叔提醒：私人接送優先用大型平台事前預約，客服保障比較完整，避免現場議價糾紛。',
+    koTip: '공항 픽업은 고객센터 대응이 안정적인 대형 플랫폼 사전 예약을 권해요. 현장 흥정은 피하세요.'
+  },
+  {
+    id: 'ktx', cat: 'transit', region: 'busan', label: 'official', platform: 'Klook / Trip.com',
+    zhTitle: '首爾↔釜山 KTX 高鐵與 Korail Pass', koTitle: '서울↔부산 KTX·코레일 패스',
+    zhDesc: '跨城市自由行必看：比較單程票與多日 Pass 哪個更划算，不花冤枉錢。',
+    koDesc: '지방 자유여행 필수: 편도 승차권과 코레일 패스 손익 비교 안내.',
+    zhPrice: '依搭乘次數比較', koPrice: '탑승 횟수별 비교',
+    zhTip: '大叔提醒：適用於釜山、慶州、全州、江原道跨城移動，行程多時先比較單程票與 Pass 哪個划算。',
+    koTip: '부산·경주·전주·강원 등 도시 간 이동에 유용해요. 이동이 많다면 편도권과 패스의 가격을 먼저 비교해 보세요.'
+  },
+  {
+    id: 'esim', cat: 'esim', region: 'all', label: 'official', platform: 'Klook',
+    zhTitle: '韓國吃到飽 eSIM / 實體 SIM 卡', koTitle: '한국 무제한 eSIM / 유심',
+    zhDesc: '抵韓即可用 Naver Map 與翻譯，比較機場櫃檯現買與線上預訂價差。',
+    koDesc: '입국 직후 지도·번역 바로 사용. 공항 현장 구매 vs 온라인 사전 구매 비교.',
+    zhPrice: '線上通常更省', koPrice: '사전 예약 유리',
+    zhTip: '大叔提醒：抵達韓國就能馬上用 Naver Map 和翻譯，出發前先確認流量方案與使用天數。',
+    koTip: '입국 직후 지도·번역을 바로 쓰려면 데이터 용량과 사용 일수를 미리 확인하세요.'
+  },
+  {
+    id: 'hanbok', cat: 'ticket', region: 'seoul', label: 'local', platform: 'Creatrip / Klook',
+    zhTitle: '景福宮·北村韓服體驗＋入場資訊', koTitle: '경복궁·북촌 한복 체험 + 입장 안내',
+    zhDesc: '整理韓服租借含基本髮型方案與官方免費入場規定，避免現場加價。',
+    koDesc: '기본 헤어 포함 여부와 고궁 무료입장 규정 정리, 현장 추가요금 주의.',
+    zhPrice: '含基本方案透明價', koPrice: '추가요금 없는 정가',
+    zhTip: '大叔提醒：先確認韓服租借是否含基本髮型，以及有沒有其他現場追加費用。',
+    koTip: '한복 대여 시 기본 헤어 포함 여부와 현장 추가 요금이 없는지 미리 확인하세요.'
+  },
+  {
+    id: 'skycapsule', cat: 'ticket', region: 'busan', label: 'official', platform: 'Klook / Trip.com',
+    zhTitle: '釜山海雲台天空膠囊·海岸列車', koTitle: '부산 해운대 스카이캡슐·해변열차',
+    zhDesc: '旺季現場常常買不到理想時段，事前確認官方時刻與線上預約管道。',
+    koDesc: '성수기 현장 매진 잦음. 공식 시간표·사전 예매 경로 정리.',
+    zhPrice: '官方正價對照', koPrice: '공식 정가 대조',
+    zhTip: '大叔提醒：旺季時現場常常買不到想要的時段，不要向不明黃牛買加價票。',
+    koTip: '성수기에는 현장 매진이 잦아요. 비공식 웃돈 티켓은 구매하지 마세요.'
+  },
+  {
+    id: 'jeju_pass', cat: 'ticket', region: 'jeju', label: 'official', platform: 'Klook',
+    zhTitle: '濟州島一日遊·景點套票精選', koTitle: '제주도 일일투어·명소 패스',
+    zhDesc: '不自駕也能輕鬆跑東部／西部經典路線，事前確認是否含門票與午餐。',
+    koDesc: '렌터카 없이 동부·서부 핵심 코스 이동. 입장권·중식 포함 여부 체크.',
+    zhPrice: '含／不含一目了然', koPrice: '포함 조건 명시',
+    zhTip: '大叔提醒：預約前確認是否含門票與午餐，很適合帶長輩與孩子的家庭自由行。',
+    koTip: '예약 전 입장권·중식 포함 여부를 꼭 확인하세요. 가족·시니어 여행객께 추천해요.'
+  },
+  {
+    id: 'gangwon', cat: 'ticket', region: 'gangwon', label: 'local', platform: 'Klook / Trip.com',
+    zhTitle: '江原道（春川·束草·江陵）當日巴士團', koTitle: '강원도(춘천·속초·강릉) 당일 버스투어',
+    zhDesc: '從首爾出發看海與山林，不用研究複雜轉車，適合1日小旅行。',
+    koDesc: '서울 출발 당일 자연·바다 코스. 복잡한 환승 없이 편하게 이동.',
+    zhPrice: '含交通透明價', koPrice: '교통 포함 정가',
+    zhTip: '大叔提醒：從首爾出發的當日巴士團，適合不想研究複雜轉車的一日小旅行。',
+    koTip: '서울에서 출발하는 당일 버스투어로, 복잡한 환승 없이 자연과 바다를 편하게 다녀올 수 있어요.'
+  },
+  {
+    id: 'historic_tour', cat: 'ticket', region: 'historic', label: 'official', platform: 'Klook / Creatrip',
+    zhTitle: '慶州·全州韓屋村一日路線指南', koTitle: '경주·전주 한옥마을 당일 코스',
+    zhDesc: '不只是首爾！想感受韓國歷史文化與傳統韓屋，這裡最值得安排。',
+    koDesc: '서울 밖 진짜 한국 역사·한옥 경험. 하루 코스와 교통편 정리.',
+    zhPrice: '交通＋導覽比較', koPrice: '교통·가이드 비교',
+    zhTip: '大叔提醒：韓國不只首爾！想感受歷史文化與韓屋風情，慶州、全州很值得安排一天。',
+    koTip: '서울 밖에서 진짜 한국의 역사와 한옥을 느끼고 싶다면 경주·전주를 하루 코스로 추천해요.'
+  },
+  {
+    id: 'stay_seoul', cat: 'stay', region: 'seoul', label: 'official', platform: 'Trip.com',
+    zhTitle: '首爾明洞·弘大·聖水 住宿動線比較', koTitle: '서울 명동·홍대·성수 숙소 동선 비교',
+    zhDesc: '依機場交通、電梯與家庭友善度挑選飯店，避免拖大行李爬樓梯。',
+    koDesc: '공항 이동·엘리베이터·가족 편의 기준 추천. 계단 지옥 숙소 피하기.',
+    zhPrice: '依日期比價', koPrice: '날짜별 가격 비교',
+    zhTip: '大叔提醒：依機場交通、電梯有無與家庭友善度挑選飯店，避免拖大行李爬樓梯。',
+    koTip: '공항 이동 동선·엘리베이터 유무·가족 편의 시설을 기준으로 숙소를 고르면 실패가 적어요.'
+  },
+  {
+    id: 'stay_busan_jeju', cat: 'stay', region: 'busan', label: 'official', platform: 'Trip.com',
+    zhTitle: '釜山海雲台／廣安里 海景飯店選法', koTitle: '부산 해운대·광안리 오션뷰 호텔 고르는 법',
+    zhDesc: '同樣寫「海景房」視野差很多，用真實位置與地鐵步行分鐘數篩選。',
+    koDesc: '같은 오션뷰라도 실제 시야·역 도보 거리 차이가 큼. 위치 기준 정리.',
+    zhPrice: '依季節浮動', koPrice: '시즌별 정가 비교',
+    zhTip: '大叔提醒：一樣寫「海景房」視野差很多，訂房前先看實際位置與步行到地鐵的距離。',
+    koTip: '같은 오션뷰라도 실제 시야와 지하철역 도보 거리 차이가 커요. 위치를 먼저 확인하세요.'
+  },
+  {
+    id: 'beauty_clinic', cat: 'beauty', region: 'seoul', label: 'official', platform: 'Creatrip',
+    zhTitle: '首爾皮膚科·醫美 透明價格預約區', koTitle: '서울 피부과·K-뷰티 정가 예약',
+    zhDesc: '外國人最怕現場價差！挑選事前公開外國人適用價格、支援中文的診所。',
+    koDesc: '외국인 바가지 걱정 많은 분야. 사전 정가 공개·중문 상담 가능처 중심.',
+    zhPrice: '預約金制度清楚', koPrice: '예약금 정찰제',
+    zhTip: '大叔提醒：外國人最怕現場價差，先確認是否公開外國人適用價格並支援中文。醫療資訊僅供參考，請諮詢專業醫師。',
+    koTip: '외국인 대상 정가 공개 여부와 중국어 상담 가능 여부를 먼저 확인하세요. 의료 정보는 참고용이며 전문의와 상담하세요.'
+  },
+  {
+    id: 'hair_photo', cat: 'beauty', region: 'seoul', label: 'official', platform: 'Creatrip',
+    zhTitle: '韓國美髮·韓式證件照 事前預約', koTitle: '한국 미용실·증명사진 사전 예약',
+    zhDesc: '弘大·江南熱門沙龍與證件照館，事前確認語言支援與總價再預約。',
+    koDesc: '홍대·강남 인기 숍. 언어 지원·총 결제액 사전 확인 후 예약.',
+    zhPrice: '明碼標價', koPrice: '가격표 투명 공개',
+    zhTip: '大叔提醒：熱門沙龍與證件照館建議事前預約，並確認語言支援與總價格再下單。',
+    koTip: '인기 미용실·증명사진관은 사전 예약하고, 언어 지원과 총 결제 금액을 확인한 뒤 예약하세요.'
+  },
+  {
+    id: 'food_reserve', cat: 'beauty', region: 'seoul', label: 'local', platform: 'Creatrip',
+    zhTitle: '外國人免韓文手機也能訂的餐廳', koTitle: '한국 번호 없이 예약 가능한 맛집',
+    zhDesc: '很多名店現場排隊或要韓國電話號碼，精選支援海外旅客預訂的店家。',
+    koDesc: '한국 휴대폰 번호 없이 예약 가능한 곳만 추려 안내.',
+    zhPrice: '預約金／代訂費透明', koPrice: '예약금·대행료 구분 표시',
+    zhTip: '大叔提醒：請分清「現場餐費」與「線上預約金」，訂位前先看清楚，避免誤會。',
+    koTip: '현장 식사비와 온라인 예약금은 따로입니다. 예약 전에 꼭 구분해서 확인하세요.'
+  },
+  {
+    id: 'taxi_guide', cat: 'tip', region: 'all', label: 'warn', platform: '免費指南 / 무료',
+    zhTitle: '韓國搭計程車防坑：跳表・收據・申訴', koTitle: '한국 택시 바가지 피하기: 미터기·영수증·신고',
+    zhDesc: '一定要看跳表、拿收據、記車牌號碼。遇到異常收費的正確申訴步驟。',
+    koDesc: '미터기 확인·영수증 수령·차량번호 기록 및 공식 신고 절차 안내.',
+    zhPrice: '免費閱讀', koPrice: '무료 신뢰 콘텐츠',
+    zhTip: '大叔提醒：上車先確認跳表、下車拿收據、記下車牌號碼；遇到異常收費，可透過 1330 或 120 官方管道申訴。',
+    koTip: '미터기 확인·영수증 수령·차량번호 기록을 꼭 챙기세요. 이상 요금이 있으면 1330 또는 120 공식 창구로 신고할 수 있어요.'
+  },
+  {
+    id: 'label_rule', cat: 'tip', region: 'all', label: 'official', platform: '免費指南 / 무료',
+    zhTitle: '看懂 3 個查證標籤：我們不亂吹牛', koTitle: '3가지 검증 라벨 안내: 과장 없는 원칙',
+    zhDesc: '官方查證＝官網數字比對／在地觀察＝韓國生活經驗／親訪驗證＝本人親自去過附收據。',
+    koDesc: '공식 정가 교차 확인 / 현지 생활권 관찰 / 직접 방문·영수증 확인을 솔직히 구분.',
+    zhPrice: '透明承諾', koPrice: '투명 운영 원칙',
+    zhTip: '大叔原則：沒去過就寫沒去過，只做官方查證，不誇張，反而更能建立長久信任。',
+    koTip: '방문하지 않은 곳을 다녀온 것처럼 쓰지 않아요. 공식 확인과 현지 경험을 솔직하게 구분합니다.'
+  }
+];
+
+let lang = 'zh';
+let activeCat = 'all';
+let activeRegion = 'all';
+
+const catStrip = document.getElementById('catStrip');
+const regionStrip = document.getElementById('regionStrip');
+const itemList = document.getElementById('itemList');
+const countText = document.getElementById('countText');
+const updatedText = document.getElementById('updatedText');
+const legend = document.getElementById('legend');
+const langToggle = document.getElementById('langToggle');
+const heroBio = document.getElementById('heroBio');
+const heroDisclosure = document.getElementById('heroDisclosure');
+const heroTitle = document.getElementById('heroTitle');
+const footerText = document.getElementById('footerText');
+
+function renderHeader() {
+  if (lang === 'zh') {
+    heroTitle.textContent = '韓國大叔指南';
+    heroBio.textContent = '住韓國60代大叔負責任幫你查證全國交通、門票、美食與體驗透明價，拒絕觀光客冤枉價。';
+    heroDisclosure.textContent = '※ 部分含官方聯盟連結（透過連結預訂價格相同）';
+    langToggle.textContent = '한국어';
+    updatedText.textContent = '更新 · 2026-12-30';
+    footerText.innerHTML = '韓國全國：首爾｜釜山｜濟州｜江原｜慶州｜全州<br>部分連結為聯盟連結（Creatrip AFF-s8bd6uo）· 透過連結預訂價格不變';
+  } else {
+    heroTitle.textContent = '한국 아저씨 가이드';
+    heroBio.textContent = '한국에 사는 60대 아저씨가 책임지고 전국 교통·티켓·맛집·체험 정가를 확인해 드려요.';
+    heroDisclosure.textContent = '※ 일부 공식 제휴 링크 포함 (결제 가격은 동일)';
+    langToggle.textContent = '繁體';
+    updatedText.textContent = '업데이트 · 2026-12-30';
+    footerText.innerHTML = '전국 범위: 서울｜부산｜제주｜강원｜경주｜전주<br>일부 링크는 제휴 링크입니다 (Creatrip AFF-s8bd6uo) · 링크로 예약해도 가격은 동일';
+  }
+  legend.innerHTML = ['official', 'local', 'visit'].map(k => {
+    const l = LABELS[k];
+    return `<span class="badge ${l.cls}">${lang === 'zh' ? l.zh : l.ko}</span>`;
+  }).join('');
+}
+
+function renderFilters() {
+  catStrip.innerHTML = CATEGORIES.map(c =>
+    `<button type="button" class="chip ${c.id === activeCat ? 'active' : ''}" data-cat="${c.id}">${lang === 'zh' ? c.zh : c.ko}</button>`
+  ).join('');
+  regionStrip.innerHTML = REGIONS.map(r =>
+    `<button type="button" class="rchip ${r.id === activeRegion ? 'active' : ''}" data-region="${r.id}">${lang === 'zh' ? r.zh : r.ko}</button>`
+  ).join('');
+}
+
+const mailboxView = document.getElementById('mailboxView');
+
+function renderMailbox() {
+  const zh = lang === 'zh';
+  document.getElementById('mbTitle').textContent = zh ? '💌 大叔信箱 · 委屈悄悄說' : '💌 아저씨 신문고 · 비밀 위로·제보';
+  document.getElementById('mbIntro').textContent = zh
+    ? '在韓國遇到計程車亂喊價、餐廳多算錢或不友善對待嗎？你不是一個人。若願意把經過與證據整理給我，大叔會協助轉交韓國官方管道申訴、追蹤處理結果並回覆你。'
+    : '한국에서 택시 바가지·과다청구·불친절을 겪으셨나요? 혼자 속상해하지 마세요. 정황과 증거를 정리해 보내 주시면 공식 기관 신고를 돕고, 처리 결과까지 확인해 알려 드리겠습니다. (문제가 확인된 곳은 추천 목록에서 조용히 제외합니다.)';
+  document.getElementById('mbWisdom').textContent = zh
+    ? '大叔想對你說：世界上哪裡都有壞人，韓國也一樣。事前小心最重要；有時遇到不順心，也試著把它當成旅行中的一段插曲、輕輕翻頁吧。'
+    : '아저씨의 한마디: 세상에는 어디나 나쁜 사람이 있습니다. 한국도 마찬가지입니다. 미리 조심하는 게 가장 좋고요, 때로는 그런 경험도 여행의 에피소드로 넘길 줄 아는 마음가짐을 가져 주세요.';
+  document.getElementById('mbHotlines').innerHTML = zh
+    ? `<div class="hl-row"><strong>韓國觀光公社 1330 旅遊不便申訴中心</strong><br>韓國撥打 1330｜海外 +82-2-1330（支援中文電話與文字客服）<br>線上申訴：www.touristcomplaint.or.kr（tourcom@knto.or.kr）</div>
+       <div class="hl-row"><strong>首爾市 120 達山熱線（交通・計程車）</strong><br>撥打 120 → 9（外語）／1（交通不便申訴）｜120dasan.seoul.go.kr</div>`
+    : `<div class="hl-row"><strong>한국관광공사 1330 관광불편신고센터</strong><br>국내 1330｜해외 +82-2-1330 (중국어 포함 8개 언어 전화·문자채팅)<br>온라인: www.touristcomplaint.or.kr (tourcom@knto.or.kr)</div>
+       <div class="hl-row"><strong>서울시 120 다산콜센터 (교통·택시 불편)</strong><br>120 → 9(외국어) / 1(교통불편 신고)｜120dasan.seoul.go.kr</div>`;
+  document.getElementById('mbFormTitle').textContent = zh ? '秘密留言（僅大叔本人可見）' : '비밀 접수 (아저씨만 열람 · Google 폼)';
+  document.getElementById('mbPrivacy').textContent = zh
+    ? '安全提醒：請勿填寫護照號碼、信用卡號或完整證件。只要填「日期・地點・車牌/店名・經過摘要・回覆方式」即可。'
+    : '개인정보 원칙: 여권번호·카드번호는 받지 않습니다. 날짜·지역·차량번호/상호·상황 요약·답장 받을 연락처만 적도록 구성했어요.';
+  document.getElementById('mbGformBtn').textContent = zh ? '💌 前往秘密留言表單（僅大叔本人可見）' : '💌 비공개 구글 폼으로 제보하기';
+  document.getElementById('mbFormSub').textContent = zh
+    ? '表單不會公開其他人的留言，也不會自動收集你的 Google 帳號。送出後大叔會依你留下的聯絡方式回覆。'
+    : '응답은 공개되지 않고 이메일도 자동 수집하지 않아요. 제보가 들어오면 아저씨가 직접 확인하고, 남겨 주신 연락처로 답장드려요.';
+}
+
+function renderItems() {
+  if (activeCat === 'mailbox') {
+    regionStrip.style.display = 'none';
+    itemList.style.display = 'none';
+    countText.textContent = lang === 'zh' ? '官方申訴資訊 + 秘密信箱' : '공식 신고 창구 + 비밀 상담';
+    mailboxView.classList.add('open');
+    renderMailbox();
+    return;
+  }
+  regionStrip.style.display = 'flex';
+  itemList.style.display = 'grid';
+  mailboxView.classList.remove('open');
+  const filtered = ITEMS.filter(it => {
+    const catOk = activeCat === 'all' || it.cat === activeCat;
+    const regOk = activeRegion === 'all' || it.region === activeRegion || it.region === 'all';
+    return catOk && regOk;
+  });
+  countText.textContent = lang === 'zh' ? `共 ${filtered.length} 項整理` : `총 ${filtered.length}개 항목`;
+  if (!filtered.length) {
+    itemList.innerHTML = `<div class="empty">${lang === 'zh' ? '此地區暫無該分類項目，切換「全國」看看吧。' : '이 지역엔 아직 해당 분류가 없어요. 「전국」을 눌러 보세요.'}</div>`;
+    return;
+  }
+  itemList.innerHTML = filtered.map(it => {
+    const lb = LABELS[it.label];
+    const rg = REGIONS.find(r => r.id === it.region);
+    return `<button type="button" class="item" data-id="${it.id}">
+      <div class="item-top">
+        <span class="badge ${lb.cls}">${lang === 'zh' ? lb.zh : lb.ko}</span>
+        <span class="item-region">${lang === 'zh' ? rg.zh : rg.ko}</span>
+      </div>
+      <h3 class="item-title">${lang === 'zh' ? it.zhTitle : it.koTitle}</h3>
+      <p class="item-desc">${lang === 'zh' ? it.zhDesc : it.koDesc}</p>
+      <div class="item-bottom">
+        <span class="price">${lang === 'zh' ? it.zhPrice : it.koPrice}</span>
+        <span class="platform">${it.platform}</span>
+      </div>
+    </button>`;
+  }).join('');
+}
+
+function openSheet(id) {
+  const it = ITEMS.find(x => x.id === id);
+  if (!it) return;
+  const lb = LABELS[it.label];
+  const rg = REGIONS.find(r => r.id === it.region);
+  const sBadge = document.getElementById('sBadge');
+  sBadge.className = `badge ${lb.cls}`;
+  sBadge.textContent = lang === 'zh' ? lb.zh : lb.ko;
+  document.getElementById('sRegion').textContent = `${lang === 'zh' ? rg.zh : rg.ko} · ${it.platform}`;
+  document.getElementById('sTitle').textContent = lang === 'zh' ? it.zhTitle : it.koTitle;
+  document.getElementById('sDesc').textContent = lang === 'zh' ? it.zhDesc : it.koDesc;
+  document.getElementById('sMeta').innerHTML = `<strong>${lang === 'zh' ? '大叔備註' : '아저씨 메모'}</strong><br>${lang === 'zh' ? it.zhTip : it.koTip}`;
+  const closeBtn = document.getElementById('sClose');
+  closeBtn.textContent = lang === 'zh' ? '關閉' : '닫기';
+  closeBtn.style.gridColumn = '';
+  const act = document.getElementById('sAction');
+  const isCreatrip = it.platform.includes('Creatrip');
+  const affUrl = 'https://creatrip.com/en?utm_source=AFF-s8bd6uo&aff_id=AFF-s8bd6uo';
+  act.classList.remove('btn-disabled');
+  act.removeAttribute('aria-disabled');
+  act.style.display = '';
+  act.removeAttribute('target');
+  act.removeAttribute('rel');
+  if (it.cat === 'tip') {
+    if (it.id === 'taxi_guide') {
+      act.textContent = lang === 'zh' ? '韓國官方旅遊申訴管道（1330）' : '한국 관광불편 신고 공식 안내 (1330)';
+      act.setAttribute('href', 'https://www.touristcomplaint.or.kr/zh_TW/intro');
+      act.setAttribute('target', '_blank');
+      act.setAttribute('rel', 'noopener');
+    } else {
+      act.style.display = 'none';
+      closeBtn.style.gridColumn = '1 / -1';
+    }
+  } else if (isCreatrip) {
+    act.textContent = lang === 'zh' ? '前往 Creatrip（#ad 聯盟連結）' : '크리에이트립 열기 (AFF-s8bd6uo)';
+    act.setAttribute('href', affUrl);
+    act.setAttribute('target', '_blank');
+    act.setAttribute('rel', 'noopener');
+  } else {
+    act.textContent = lang === 'zh' ? '即將上線' : '即將上線 · 곧 오픈';
+    act.setAttribute('href', '#');
+    act.setAttribute('aria-disabled', 'true');
+    act.classList.add('btn-disabled');
+  }
+  const bd = document.getElementById('backdrop');
+  bd.classList.add('open');
+  bd.setAttribute('aria-hidden', 'false');
+}
+
+function closeSheet() {
+  const bd = document.getElementById('backdrop');
+  bd.classList.remove('open');
+  bd.setAttribute('aria-hidden', 'true');
+}
+
+catStrip.addEventListener('click', e => {
+  const btn = e.target.closest('[data-cat]');
+  if (!btn) return;
+  activeCat = btn.dataset.cat;
+  renderFilters();
+  renderItems();
+});
+regionStrip.addEventListener('click', e => {
+  const btn = e.target.closest('[data-region]');
+  if (!btn) return;
+  activeRegion = btn.dataset.region;
+  renderFilters();
+  renderItems();
+});
+itemList.addEventListener('click', e => {
+  const card = e.target.closest('[data-id]');
+  if (card) openSheet(card.dataset.id);
+});
+langToggle.addEventListener('click', () => {
+  lang = lang === 'zh' ? 'ko' : 'zh';
+  renderHeader();
+  renderFilters();
+  renderItems();
+});
+document.getElementById('sClose').addEventListener('click', closeSheet);
+document.getElementById('backdrop').addEventListener('click', e => {
+  if (e.target.id === 'backdrop') closeSheet();
+});
+
+renderHeader();
+renderFilters();
+renderItems();
+</script>
+</body>
+</html>
