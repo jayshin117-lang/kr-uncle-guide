@@ -509,7 +509,7 @@
   </section>
 
   <div class="footer">
-    <div id="footerText">韓國全國：首爾｜釜山｜濟州｜江原｜慶州｜全州<br>部分連結為聯盟連結（Creatrip AFF-s8bd6uo · Klook AID 151271）· 透過連結預訂價格不變</div>
+    <div id="footerText">韓國全國：首爾｜釜山｜濟州｜江原｜慶州｜全州<br>部分連結為聯盟連結（Creatrip AFF-s8bd6uo · Klook AID 151271 · Trip.com AID 11903711）· 透過連結預訂價格不變</div>
     <div class="footer-links">
       <a href="https://www.instagram.com/kr.uncle.guide/" target="_blank" rel="noopener">Instagram @kr.uncle.guide</a>
       <a href="https://www.threads.com/@kr.uncle.guide" target="_blank" rel="noopener">Threads @kr.uncle.guide</a>
@@ -569,6 +569,13 @@ const KLOOK_LINKS = {
   skycapsule: 'https://affiliate.klook.com/redirect?aid=151271&aff_adid=1723338&k_site=https%3A%2F%2Fwww.klook.com%2Fzh-TW%2Factivity%2F133293-haeundae-blueline-park-ticket-in-busan%2F',
   jeju_pass: 'https://affiliate.klook.com/redirect?aid=151271&aff_adid=1723340&k_site=https%3A%2F%2Fwww.klook.com%2Fzh-TW%2Fdestination%2Fc20544-jeju%2F1001-tours%2F',
   gangwon: 'https://affiliate.klook.com/redirect?aid=151271&aff_adid=1723342&k_site=https%3A%2F%2Fwww.klook.com%2Fzh-TW%2Fdestination%2Fc156-gangwon-do%2F'
+};
+
+// Trip.com 공식 제휴 링크 (partners.trip.com Affiliate Link 도구에서 발급, Alliance ID 11903711 / Site ID 339480590, zh-TW)
+const TRIP_LINKS = {
+  pickup: 'https://tw.trip.com/airport-transfers/airport-icn/?Allianceid=11903711&SID=339480590&trip_sub1=pickup&trip_sub3=D22965175',
+  stay_seoul: 'https://tw.trip.com/hotels/list?city=274&display=Seoul&optionId=274&optionType=City&optionName=Seoul&Allianceid=11903711&SID=339480590&trip_sub1=stay_seoul&trip_sub3=D22965175',
+  stay_busan_jeju: 'https://tw.trip.com/hotels/list?city=253&display=Busan&optionId=253&optionType=City&optionName=Busan&Allianceid=11903711&SID=339480590&trip_sub1=stay_busan_jeju&trip_sub3=D22965175'
 };
 
 const ITEMS = [
@@ -740,15 +747,15 @@ function renderHeader() {
     heroBio.textContent = '住韓國60代大叔負責任幫你查證全國交通、門票、美食與體驗透明價，拒絕觀光客冤枉價。';
     heroDisclosure.textContent = '※ 部分含官方聯盟連結（透過連結預訂價格相同）';
     langToggle.textContent = '한국어';
-    updatedText.textContent = '更新 · 2026-12-30';
-    footerText.innerHTML = '韓國全國：首爾｜釜山｜濟州｜江原｜慶州｜全州<br>部分連結為聯盟連結（Creatrip AFF-s8bd6uo · Klook AID 151271）· 透過連結預訂價格不變';
+    updatedText.textContent = '更新 · 2026-12-31';
+    footerText.innerHTML = '韓國全國：首爾｜釜山｜濟州｜江原｜慶州｜全州<br>部分連結為聯盟連結（Creatrip AFF-s8bd6uo · Klook AID 151271 · Trip.com AID 11903711）· 透過連結預訂價格不變';
   } else {
     heroTitle.textContent = '한국 아저씨 가이드';
     heroBio.textContent = '한국에 사는 60대 아저씨가 책임지고 전국 교통·티켓·맛집·체험 정가를 확인해 드려요.';
     heroDisclosure.textContent = '※ 일부 공식 제휴 링크 포함 (결제 가격은 동일)';
     langToggle.textContent = '繁體';
-    updatedText.textContent = '업데이트 · 2026-12-30';
-    footerText.innerHTML = '전국 범위: 서울｜부산｜제주｜강원｜경주｜전주<br>일부 링크는 제휴 링크입니다 (Creatrip AFF-s8bd6uo · Klook AID 151271) · 링크로 예약해도 가격은 동일';
+    updatedText.textContent = '업데이트 · 2026-12-31';
+    footerText.innerHTML = '전국 범위: 서울｜부산｜제주｜강원｜경주｜전주<br>일부 링크는 제휴 링크입니다 (Creatrip AFF-s8bd6uo · Klook AID 151271 · Trip.com AID 11903711) · 링크로 예약해도 가격은 동일';
   }
   legend.innerHTML = ['official', 'local', 'visit'].map(k => {
     const l = LABELS[k];
@@ -873,6 +880,11 @@ function openSheet(id) {
   } else if (isKlook && KLOOK_LINKS[it.id]) {
     act.textContent = lang === 'zh' ? '前往 Klook（#ad 聯盟連結）' : '클룩에서 보기 (#ad 제휴 링크)';
     act.setAttribute('href', KLOOK_LINKS[it.id]);
+    act.setAttribute('target', '_blank');
+    act.setAttribute('rel', 'noopener');
+  } else if (TRIP_LINKS[it.id]) {
+    act.textContent = lang === 'zh' ? '前往 Trip.com（#ad 聯盟連結）' : '트립닷컴에서 보기 (#ad 제휴 링크)';
+    act.setAttribute('href', TRIP_LINKS[it.id]);
     act.setAttribute('target', '_blank');
     act.setAttribute('rel', 'noopener');
   } else {
