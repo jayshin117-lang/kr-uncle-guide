@@ -1,6 +1,6 @@
 # 韓國大叔指南 (@kr.uncle.guide)
 
-不被坑的韓國自由行 — 韓國全國（首爾｜釜山｜濟州｜江原｜慶州｜全州）交通・門票・住宿・美業美食透明正價指南。
+不被坑的韓國自由行 — 韓國全國（首爾｜釜山｜濟州｜江原｜慶州｜全州）交通・門票・住宿・美業·攝影·美食透明正價指南。
 
 - 公開網址：https://jayshin117-lang.github.io/kr-uncle-guide/
 - Instagram：https://www.instagram.com/kr.uncle.guide/
