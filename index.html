@@ -479,7 +479,7 @@
     <div class="meta-row">
       <div class="legend" id="legend"></div>
     </div>
-    <div class="disclosure" id="heroDisclosure">※ 部分含官方聯盟連結（價格完全相同）</div>
+    <div class="disclosure" id="heroDisclosure">※ 部分含官方聯盟連結（透過連結預訂價格相同）</div>
   </section>
 
   <div class="scroll-strip" id="catStrip" role="tablist"></div>
@@ -509,7 +509,7 @@
   </section>
 
   <div class="footer">
-    <div id="footerText">韓國全國：首爾｜釜山｜濟州｜江原｜慶州｜全州<br>部分連結為聯盟連結（Creatrip AFF-s8bd6uo · Klook AID 151271 · Trip.com AID 11903711）· 透過連結預訂價格不變</div>
+    <div id="footerText">韓國全國：首爾｜釜山｜濟州｜江原｜慶州<br>部分連結為聯盟連結（Creatrip AFF-s8bd6uo · Klook AID 151271 · Trip.com AID 11903711）· 透過連結預訂價格不變</div>
     <div class="footer-links">
       <a href="https://www.instagram.com/kr.uncle.guide/" target="_blank" rel="noopener">Instagram @kr.uncle.guide</a>
       <a href="https://www.threads.com/@kr.uncle.guide" target="_blank" rel="noopener">Threads @kr.uncle.guide</a>
@@ -551,7 +551,7 @@ const REGIONS = [
   { id: 'busan', zh: '釜山', ko: '부산' },
   { id: 'jeju', zh: '濟州', ko: '제주' },
   { id: 'gangwon', zh: '江原', ko: '강원' },
-  { id: 'historic', zh: '慶州·全州', ko: '경주·전주' }
+  { id: 'historic', zh: '慶州', ko: '경주' }
 ];
 
 const LABELS = {
@@ -585,6 +585,7 @@ const CREATRIP_LINKS = {
   historic_tour: 'https://creatrip.com/zh-TW/spot/11376?utm_source=AFF-s8bd6uo&aff_id=AFF-s8bd6uo',
   beauty_clinic: 'https://creatrip.com/zh-TW/spot/list?category=3068&order=MOST_VIEWED_IN_A_MONTH&utm_source=AFF-s8bd6uo&aff_id=AFF-s8bd6uo',
   hair_photo: 'https://creatrip.com/zh-TW/spot/list?category=3028&order=MOST_VIEWED_IN_A_MONTH&utm_source=AFF-s8bd6uo&aff_id=AFF-s8bd6uo',
+  photo_snap: 'https://creatrip.com/zh-TW/spot/list?category=907&order=MOST_VIEWED_IN_A_MONTH&utm_source=AFF-s8bd6uo&aff_id=AFF-s8bd6uo',
   food_reserve: 'https://creatrip.com/zh-TW/spot/13287?utm_source=AFF-s8bd6uo&aff_id=AFF-s8bd6uo'
 };
 
@@ -608,13 +609,13 @@ const ITEMS = [
     koTip: '공항 픽업은 고객센터 대응이 안정적인 대형 플랫폼 사전 예약을 권해요. 현장 흥정은 피하세요.'
   },
   {
-    id: 'ktx', cat: 'transit', region: 'busan', label: 'official', platform: 'Klook / Trip.com',
+    id: 'ktx', cat: 'transit', region: 'busan', label: 'official', platform: 'Klook',
     zhTitle: '首爾↔釜山 KTX 高鐵與 Korail Pass', koTitle: '서울↔부산 KTX·코레일 패스',
     zhDesc: '跨城市自由行必看：比較單程票與多日 Pass 哪個更划算，不花冤枉錢。',
     koDesc: '지방 자유여행 필수: 편도 승차권과 코레일 패스 손익 비교 안내.',
     zhPrice: '依搭乘次數比較', koPrice: '탑승 횟수별 비교',
-    zhTip: '大叔提醒：適用於釜山、慶州、全州、江原道跨城移動，行程多時先比較單程票與 Pass 哪個划算。',
-    koTip: '부산·경주·전주·강원 등 도시 간 이동에 유용해요. 이동이 많다면 편도권과 패스의 가격을 먼저 비교해 보세요.'
+    zhTip: '大叔提醒：適用於釜山、慶州、江原道跨城移動，行程多時先比較單程票與 Pass 哪個划算。',
+    koTip: '부산·경주·강원 등 도시 간 이동에 유용해요. 이동이 많다면 편도권과 패스의 가격을 먼저 비교해 보세요.'
   },
   {
     id: 'esim', cat: 'esim', region: 'all', label: 'official', platform: 'Klook',
@@ -626,7 +627,7 @@ const ITEMS = [
     koTip: '입국 직후 지도·번역을 바로 쓰려면 데이터 용량과 사용 일수를 미리 확인하세요.'
   },
   {
-    id: 'hanbok', cat: 'ticket', region: 'seoul', label: 'local', platform: 'Creatrip / Klook',
+    id: 'hanbok', cat: 'ticket', region: 'seoul', label: 'local', platform: 'Creatrip',
     zhTitle: '景福宮·北村韓服體驗＋入場資訊', koTitle: '경복궁·북촌 한복 체험 + 입장 안내',
     zhDesc: '整理韓服租借含基本髮型方案與官方免費入場規定，避免現場加價。',
     koDesc: '기본 헤어 포함 여부와 고궁 무료입장 규정 정리, 현장 추가요금 주의.',
@@ -635,7 +636,7 @@ const ITEMS = [
     koTip: '한복 대여 시 기본 헤어 포함 여부와 현장 추가 요금이 없는지 미리 확인하세요.'
   },
   {
-    id: 'skycapsule', cat: 'ticket', region: 'busan', label: 'official', platform: 'Klook / Trip.com',
+    id: 'skycapsule', cat: 'ticket', region: 'busan', label: 'official', platform: 'Klook',
     zhTitle: '釜山海雲台天空膠囊·海岸列車', koTitle: '부산 해운대 스카이캡슐·해변열차',
     zhDesc: '旺季現場常常買不到理想時段，事前確認官方時刻與線上預約管道。',
     koDesc: '성수기 현장 매진 잦음. 공식 시간표·사전 예매 경로 정리.',
@@ -653,7 +654,7 @@ const ITEMS = [
     koTip: '예약 전 입장권·중식 포함 여부를 꼭 확인하세요. 가족·시니어 여행객께 추천해요.'
   },
   {
-    id: 'gangwon', cat: 'ticket', region: 'gangwon', label: 'local', platform: 'Klook / Trip.com',
+    id: 'gangwon', cat: 'ticket', region: 'gangwon', label: 'local', platform: 'Klook',
     zhTitle: '江原道（春川·束草·江陵）當日巴士團', koTitle: '강원도(춘천·속초·강릉) 당일 버스투어',
     zhDesc: '從首爾出發看海與山林，不用研究複雜轉車，適合1日小旅行。',
     koDesc: '서울 출발 당일 자연·바다 코스. 복잡한 환승 없이 편하게 이동.',
@@ -662,13 +663,13 @@ const ITEMS = [
     koTip: '서울에서 출발하는 당일 버스투어로, 복잡한 환승 없이 자연과 바다를 편하게 다녀올 수 있어요.'
   },
   {
-    id: 'historic_tour', cat: 'ticket', region: 'historic', label: 'official', platform: 'Klook / Creatrip',
-    zhTitle: '慶州·全州韓屋村一日路線指南', koTitle: '경주·전주 한옥마을 당일 코스',
-    zhDesc: '不只是首爾！想感受韓國歷史文化與傳統韓屋，這裡最值得安排。',
-    koDesc: '서울 밖 진짜 한국 역사·한옥 경험. 하루 코스와 교통편 정리.',
-    zhPrice: '交通＋導覽比較', koPrice: '교통·가이드 비교',
-    zhTip: '大叔提醒：韓國不只首爾！想感受歷史文化與韓屋風情，慶州、全州很值得安排一天。',
-    koTip: '서울 밖에서 진짜 한국의 역사와 한옥을 느끼고 싶다면 경주·전주를 하루 코스로 추천해요.'
+    id: 'historic_tour', cat: 'ticket', region: 'historic', label: 'official', platform: 'Creatrip',
+    zhTitle: '慶州文化遺產·釜山膠囊列車一日遊（釜山出發）', koTitle: '경주 문화유산·부산 캡슐열차 일일투어 (부산 출발)',
+    zhDesc: '從釜山站·西面站·海雲台站出發，一天走訪佛國寺、良洞民俗村、大陵苑、東宮與月池等世界文化遺產；方案B再加海雲台天空膠囊列車。含往返交通、中／英導遊與門票。',
+    koDesc: '부산역·서면역·해운대역 출발. 하루에 불국사·양동마을·대릉원·동궁과 월지 등 세계문화유산을 둘러보고, 옵션B는 해운대 스카이캡슐까지 포함. 왕복 교통·중/영어 가이드·입장권 포함.',
+    zhPrice: 'TWD 1,318 起', koPrice: 'TWD 1,318부터',
+    zhTip: '大叔提醒：本行程從釜山出發（釜山站·西面站·海雲台站），不含首爾往返交通。方案A每日成團，方案B（含天空膠囊列車）週三·五·日成團；出發2天前可全額退款。',
+    koTip: '아저씨 메모: 부산 출발 상품이라 서울 왕복 교통은 별도예요. 옵션A는 매일, 옵션B(스카이캡슐 포함)는 수·금·일 출발이며 이용 2일 전까지 전액 환불됩니다.'
   },
   {
     id: 'stay_seoul', cat: 'stay', region: 'seoul', label: 'official', platform: 'Trip.com',
@@ -699,12 +700,21 @@ const ITEMS = [
   },
   {
     id: 'hair_photo', cat: 'beauty', region: 'seoul', label: 'official', platform: 'Creatrip',
-    zhTitle: '韓國美髮·韓式證件照 事前預約', koTitle: '한국 미용실·증명사진 사전 예약',
-    zhDesc: '弘大·江南熱門沙龍與證件照館，事前確認語言支援與總價再預約。',
-    koDesc: '홍대·강남 인기 숍. 언어 지원·총 결제액 사전 확인 후 예약.',
-    zhPrice: '明碼標價', koPrice: '가격표 투명 공개',
-    zhTip: '大叔提醒：熱門沙龍與證件照館建議事前預約，並確認語言支援與總價格再下單。',
-    koTip: '인기 미용실·증명사진관은 사전 예약하고, 언어 지원과 총 결제 금액을 확인한 뒤 예약하세요.'
+    zhTitle: '韓國美髮·頭皮護理 事前預約', koTitle: '한국 미용실·두피 케어 사전 예약',
+    zhDesc: '弘大·明洞·江南熱門髮廊與頭皮護理，事前確認是否含洗髮·造型、語言支援與價格再預約。',
+    koDesc: '홍대·명동·강남 인기 미용실과 두피 케어. 샴푸·스타일링 포함 여부, 언어 지원, 가격을 확인하고 예약하세요.',
+    zhPrice: '訂金 TWD 100 起', koPrice: '예약금 TWD 100부터',
+    zhTip: '大叔提醒：人氣髮廊多採預約金（訂金）制，尾款於現場支付；預約前先確認方案是否含洗髮·吹整，以及是否支援中文。',
+    koTip: '아저씨 메모: 인기 미용실은 크리에이트립에서 예약금만 먼저 내고 잔금은 현장에서 내는 경우가 많아요. 샴푸·드라이 포함 여부와 중국어 응대 가능 여부를 확인하세요.'
+  },
+  {
+    id: 'photo_snap', cat: 'beauty', region: 'seoul', label: 'official', platform: 'Creatrip',
+    zhTitle: '韓國證件照·形象照·快拍 專業攝影預約', koTitle: '한국 증명사진·프로필·스냅 촬영 전문 스튜디오 예약',
+    zhDesc: '弘大·江南·聖水·鐘路熱門攝影工作室，含妝髮的韓式證件照·形象照與主題快拍，事前確認方案與價格。',
+    koDesc: '홍대·강남·성수·종로 인기 사진관. 헤어·메이크업 포함 한식 증명사진·프로필·콘셉트 스냅 촬영을 확인하고 예약하세요.',
+    zhPrice: 'TWD 623 起', koPrice: 'TWD 623부터',
+    zhTip: '大叔提醒：熱門工作室常需提前預約；下單前先確認是否含妝髮、提供幾張修圖，以及能不能用中文溝通。',
+    koTip: '아저씨 메모: 인기 스튜디오는 사전 예약이 필수예요. 헤어·메이크업 포함 여부, 보정 장수, 중국어 응대 가능 여부를 확인하세요.'
   },
   {
     id: 'food_reserve', cat: 'beauty', region: 'seoul', label: 'local', platform: 'Creatrip',
@@ -716,7 +726,7 @@ const ITEMS = [
     koTip: '현장 식사비와 온라인 예약금은 따로입니다. 예약 전에 꼭 구분해서 확인하세요.'
   },
   {
-    id: 'taxi_guide', cat: 'tip', region: 'all', label: 'warn', platform: '免費指南 / 무료',
+    id: 'taxi_guide', cat: 'tip', region: 'all', label: 'warn', platform: '官方申訴 1330',
     zhTitle: '韓國搭計程車防坑：跳表・收據・申訴', koTitle: '한국 택시 바가지 피하기: 미터기·영수증·신고',
     zhDesc: '一定要看跳表、拿收據、記車牌號碼。遇到異常收費的正確申訴步驟。',
     koDesc: '미터기 확인·영수증 수령·차량번호 기록 및 공식 신고 절차 안내.',
@@ -757,15 +767,15 @@ function renderHeader() {
     heroBio.textContent = '住韓國大叔負責任幫你查證全國交通、門票、美食與體驗透明價，拒絕觀光客冤枉價。';
     heroDisclosure.textContent = '※ 部分含官方聯盟連結（透過連結預訂價格相同）';
     langToggle.textContent = '한국어';
-    updatedText.textContent = '更新 · 2026-12-31';
-    footerText.innerHTML = '韓國全國：首爾｜釜山｜濟州｜江原｜慶州｜全州<br>部分連結為聯盟連結（Creatrip AFF-s8bd6uo · Klook AID 151271 · Trip.com AID 11903711）· 透過連結預訂價格不變';
+    updatedText.textContent = '更新 · 2027-01-02';
+    footerText.innerHTML = '韓國全國：首爾｜釜山｜濟州｜江原｜慶州<br>部分連結為聯盟連結（Creatrip AFF-s8bd6uo · Klook AID 151271 · Trip.com AID 11903711）· 透過連結預訂價格不變';
   } else {
     heroTitle.textContent = '한국 아저씨 가이드';
     heroBio.textContent = '한국에 사는 아저씨가 책임지고 전국 교통·티켓·맛집·체험 정가를 확인해 드려요.';
     heroDisclosure.textContent = '※ 일부 공식 제휴 링크 포함 (결제 가격은 동일)';
     langToggle.textContent = '繁體';
-    updatedText.textContent = '업데이트 · 2026-12-31';
-    footerText.innerHTML = '전국 범위: 서울｜부산｜제주｜강원｜경주｜전주<br>일부 링크는 제휴 링크입니다 (Creatrip AFF-s8bd6uo · Klook AID 151271 · Trip.com AID 11903711) · 링크로 예약해도 가격은 동일';
+    updatedText.textContent = '업데이트 · 2027-01-02';
+    footerText.innerHTML = '전국 범위: 서울｜부산｜제주｜강원｜경주<br>일부 링크는 제휴 링크입니다 (Creatrip AFF-s8bd6uo · Klook AID 151271 · Trip.com AID 11903711) · 링크로 예약해도 가격은 동일';
   }
   legend.innerHTML = ['official', 'local', 'visit'].map(k => {
     const l = LABELS[k];
@@ -883,7 +893,7 @@ function openSheet(id) {
       closeBtn.style.gridColumn = '1 / -1';
     }
   } else if (isCreatrip) {
-    act.textContent = lang === 'zh' ? '前往 Creatrip（#ad 聯盟連結）' : '크리에이트립 열기 (AFF-s8bd6uo)';
+    act.textContent = lang === 'zh' ? '前往 Creatrip（#ad 聯盟連結）' : '크리에이트립에서 보기 (#ad 제휴 링크)';
     act.setAttribute('href', affUrl);
     act.setAttribute('target', '_blank');
     act.setAttribute('rel', 'noopener');
@@ -898,10 +908,8 @@ function openSheet(id) {
     act.setAttribute('target', '_blank');
     act.setAttribute('rel', 'noopener');
   } else {
-    act.textContent = lang === 'zh' ? 'Trip.com 審核中 · 即將上線' : 'Trip.com 심사 중 · 곧 오픈';
-    act.setAttribute('href', '#');
-    act.setAttribute('aria-disabled', 'true');
-    act.classList.add('btn-disabled');
+    act.style.display = 'none';
+    closeBtn.style.gridColumn = '1 / -1';
   }
   const bd = document.getElementById('backdrop');
   bd.classList.add('open');
