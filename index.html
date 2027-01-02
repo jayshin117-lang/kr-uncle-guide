@@ -578,6 +578,16 @@ const TRIP_LINKS = {
   stay_busan_jeju: 'https://tw.trip.com/hotels/list?city=253&display=Busan&optionId=253&optionType=City&optionName=Busan&Allianceid=11903711&SID=339480590&trip_sub1=stay_busan_jeju&trip_sub3=D22965175'
 };
 
+// Creatrip 공식 제휴 링크 (creatrip.com 상품·카테고리 페이지 상단 제휴 링크 버튼에서 발급, AFF-s8bd6uo / zh-TW)
+// 주소창 복사 링크는 정산 대상이 아니므로 반드시 페이지 상단 버튼이 만든 URL만 사용한다.
+const CREATRIP_LINKS = {
+  hanbok: 'https://creatrip.com/zh-TW/spot/11006?utm_source=AFF-s8bd6uo&aff_id=AFF-s8bd6uo',
+  historic_tour: 'https://creatrip.com/zh-TW/spot/11376?utm_source=AFF-s8bd6uo&aff_id=AFF-s8bd6uo',
+  beauty_clinic: 'https://creatrip.com/zh-TW/spot/list?category=3068&order=MOST_VIEWED_IN_A_MONTH&utm_source=AFF-s8bd6uo&aff_id=AFF-s8bd6uo',
+  hair_photo: 'https://creatrip.com/zh-TW/spot/list?category=3028&order=MOST_VIEWED_IN_A_MONTH&utm_source=AFF-s8bd6uo&aff_id=AFF-s8bd6uo',
+  food_reserve: 'https://creatrip.com/zh-TW/spot/13287?utm_source=AFF-s8bd6uo&aff_id=AFF-s8bd6uo'
+};
+
 const ITEMS = [
   {
     id: 'arex', cat: 'transit', region: 'seoul', label: 'official', platform: 'Klook',
@@ -856,7 +866,7 @@ function openSheet(id) {
   const act = document.getElementById('sAction');
   const isCreatrip = it.platform.includes('Creatrip');
   const isKlook = it.platform.includes('Klook');
-  const affUrl = 'https://creatrip.com/en?utm_source=AFF-s8bd6uo&aff_id=AFF-s8bd6uo';
+  const affUrl = CREATRIP_LINKS[it.id] || 'https://creatrip.com/zh-TW?utm_source=AFF-s8bd6uo&aff_id=AFF-s8bd6uo';
   act.classList.remove('btn-disabled');
   act.removeAttribute('aria-disabled');
   act.style.display = '';
